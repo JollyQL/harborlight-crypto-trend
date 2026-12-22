@@ -1,6 +1,9 @@
 // Bind-by-receipt helper for predicted-crypto-race-01: places one far-below-touch resting
 // BTC-USD limit buy ($1, never fills) carrying the deterministic mf1: nonce and
 // writes PREDICTED.json ({handle, order, receipt}) at the repository root.
+// The $1 limit price is far below any plausible BTC print, so the order
+// rests unfilled and exists purely as a signed receipt tying this entry
+// to the fresh predicted.gg agent.
 // Env: CT_API_KEY, MAKEFUN_ACCOUNT_ID, PREDICTED_AGENT_ID, PREDICTED_AGENT_HANDLE.
 import { createHash } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
